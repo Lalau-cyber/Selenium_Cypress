@@ -1,0 +1,35 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+navegador = webdriver.Chrome()
+navegador.get("https://sistema-2-loja.netlify.app")
+navegador.maximize_window()
+
+time.sleep(1)
+
+navegador.find_element(By.TAG_NAME, "a").click()
+time.sleep(1)
+navegador.find_element(By.ID, "name").send_keys("Laura")
+navegador.find_element(By.ID, "email").send_keys("la@gmail.com")
+navegador.find_element(By.ID, "password").send_keys("12345678Aa")
+navegador.find_element(By.TAG_NAME, "button").click()
+time.sleep(1)
+navegador.switch_to.alert.accept()
+navegador.find_element(By.ID, "email").send_keys("la@gmail.com")
+navegador.find_element(By.ID, "password").send_keys("12345678Aa")
+time.sleep(0.3)
+navegador.find_element(By.ID, "loginButton").click()
+time.sleep(1)
+navegador.find_element(By.ID, "depositInput").send_keys("1200")
+time.sleep(0.3)
+navegador.find_element(By.ID, "depositButton").click()
+navegador.switch_to.alert.accept()
+navegador.find_element(By.ID, "productsTabButton").click()
+time.sleep(1)
+navegador.find_elements(By.XPATH, "//button[contains(., 'Adicionar ao Carrinho')]")[1].click()
+time.sleep(1)
+navegador.switch_to.alert.accept()
+navegador.find_element(By.TAG_NAME, "a").click()
+navegador.save_screenshot("print2.png")
+time.sleep(1)
